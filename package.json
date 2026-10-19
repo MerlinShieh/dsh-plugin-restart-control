@@ -1,6 +1,6 @@
 {
 	"name": "dsh-plugin-restart-control",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "DSH 重启控制：在设置里提供「重载内核」（经官方 HMR 重新组合插件树，进程与窗口保留）与「重启应用」（detached 助手重启整个 Electron 外壳），带二次确认与任务占用提示。Restart control for DeepSeek Harness: a settings section offering an in-place kernel reload (HMR re-composition, no process restart) and a full application restart via a detached helper, both guarded by confirmation.",
 	"license": "MIT",
 	"author": "MerlinShieh",
