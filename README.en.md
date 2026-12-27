@@ -36,7 +36,7 @@ pnpm resolves and installs it in about five seconds as `dsh-plugin-restart-contr
 ### 2. Release tarball (offline / air-gapped)
 
 ```bash
-dsh plugin --profile <profile> add https://github.com/MerlinShieh/dsh-plugin-restart-control/releases/download/v0.1.0/dsh-plugin-restart-control-0.1.0.tgz
+dsh plugin --profile <profile> add https://github.com/MerlinShieh/dsh-plugin-restart-control/releases/download/v0.2.1/dsh-plugin-restart-control-0.2.1.tgz
 ```
 
 ### 3. Official desktop build (settings page)
@@ -69,8 +69,10 @@ Control routes accept only: a **loopback** (or `webRuntime.trustedHosts`) Host h
 
 ## Compatibility
 
-- `peerDependencies` use ranges (`>=0.1.0-rc.6 <0.3.0-0`), so it passes the official compatibility check on DSH `0.2.0-rc.2`.
-- The host half needs `webServer` and `webRuntime`; without them the plugin simply does not mount (it never fails startup).
+- The current release `0.2.1` declares `engines.dsh: >=0.4.0-rc.1 <0.5.0-0` and was re-verified on DSH Desktop `0.4.0-rc.1`; its `peerDependencies` use the same ranges. When `engines.dsh` is present it alone decides compatibility.
+- **Supported versions**: `0.2.1` → DSH `>=0.4.0-rc.1 <0.5.0-0`; the previous `0.2.0` tag targeted DSH `0.2.x–0.3.x`, and `0.1.x` targeted earlier DSH `0.2.x`. Stay on the matching older tag when using DSH 0.3.x or earlier; do not install 0.2.1 there.
+- DSH `0.4.0-rc.1` migration check: `webServer.register()`, `webServer.port`, `agents.list()`, `jobs.list()`, the `settings.section` slot and the `locale` injection keep their signatures, so this update only changes version ranges, compatibility declarations and documentation, not runtime logic.
+- The host half requires `webServer`; `webRuntime` is optional (read optionally since 0.2.1 and degrades to the loopback + same-origin fence when absent).
 - The browser half needs `slots` and `locale`; if a platform seed (`react`, `react/jsx-runtime`) fails to resolve it degrades to "invisible but harmless" with a single console warning.
 
 ## Known limitations

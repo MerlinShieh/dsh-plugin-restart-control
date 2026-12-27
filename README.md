@@ -38,7 +38,7 @@ dsh plugin --profile <profile> add "github:MerlinShieh/dsh-plugin-restart-contro
 ### 方式二：Release tarball（离线 / 内网）
 
 ```bash
-dsh plugin --profile <profile> add https://github.com/MerlinShieh/dsh-plugin-restart-control/releases/download/v0.1.0/dsh-plugin-restart-control-0.1.0.tgz
+dsh plugin --profile <profile> add https://github.com/MerlinShieh/dsh-plugin-restart-control/releases/download/v0.2.1/dsh-plugin-restart-control-0.2.1.tgz
 ```
 
 ### 方式三：官方桌面版（设置页）
@@ -77,9 +77,10 @@ pnpm add file:/绝对路径/dsh-plugin/restart-control
 
 ## 兼容性
 
-- `peerDependencies` 使用范围声明（`>=0.1.0-rc.6 <0.3.0-0`），因此在 DSH `0.2.0-rc.2` 上通过官方兼容性检查。
-- 宿主半区需要 `webServer` 与 `webRuntime` 两个服务；缺失时插件不会被挂载（不会让启动失败）。
-- 客户端半区只需要 `slots` 与 `locale`；平台 seed（`react`、`react/jsx-runtime`）解析失败时退化成"不可见但无害"，只在控制台留一条警告。
+- 当前版本 `0.2.1` 的 `engines.dsh` 为 `>=0.4.0-rc.1 <0.5.0-0`，已在 DSH Desktop `0.4.0-rc.1` 上重新验证加载；`peerDependencies` 同步声明 `>=0.4.0-rc.1 <0.5.0-0`。`engines.dsh` 存在时由它单独决定兼容性。
+- **适用版本表**：`0.2.1` → DSH `>=0.4.0-rc.1 <0.5.0-0`；旧版 `0.2.0` 标签面向 DSH `0.2.x–0.3.x`，旧版 `0.1.x` 面向更早的 DSH `0.2.x`。仍在用 DSH 0.3.x 或更早版本时请安装对应旧标签，不要使用 0.2.1。
+- DSH `0.4.0-rc.1` 升级核对：`webServer.register()`、`webServer.port`、`agents.list()`、`jobs.list()`、`settings.section` 槽位与 `locale` 注入均未改签名，因此本次只更新版本范围、兼容性声明与文档，不改运行逻辑。
+- 宿主半区以 `webServer` 为必需服务；`webRuntime` 为可选（0.2.1 起已按可选读取，缺失时降级为仅回环 + 同源栅栏）。客户端半区只需要 `slots` 与 `locale`；平台 seed（`react`、`react/jsx-runtime`）解析失败时退化成"不可见但无害"，只在控制台留一条警告。
 
 ## 已知限制
 
