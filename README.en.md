@@ -70,7 +70,7 @@ Control routes accept only: a **loopback** (or `webRuntime.trustedHosts`) Host h
 ## Compatibility
 
 - The current release `0.2.1` declares `engines.dsh: >=0.4.0-rc.1 <0.5.0-0` and was re-verified on DSH Desktop `0.4.0-rc.1`; its `peerDependencies` use the same ranges. When `engines.dsh` is present it alone decides compatibility.
-- **Supported versions**: `0.2.1` → DSH `>=0.4.0-rc.1 <0.5.0-0`; the previous `0.2.0` tag targeted DSH `0.2.x–0.3.x`, and `0.1.x` targeted earlier DSH `0.2.x`. Stay on the matching older tag when using DSH 0.3.x or earlier; do not install 0.2.1 there.
+- **Supported versions**: `0.2.1` → DSH `>=0.4.0-rc.1 <0.5.0-0`. The latest previously published tag `v0.1.1` declared `engines.dsh: >=0.2.0-rc.1 <0.3.0-0` (DSH 0.2.x); `0.2.0` was an unpublished local version number and has no public tag. Do not install 0.2.1 on DSH 0.3.x or earlier; keep using the corresponding older version there.
 - DSH `0.4.0-rc.1` migration check: `webServer.register()`, `webServer.port`, `agents.list()`, `jobs.list()`, the `settings.section` slot and the `locale` injection keep their signatures, so this update only changes version ranges, compatibility declarations and documentation, not runtime logic.
 - The host half requires `webServer`; `webRuntime` is optional (read optionally since 0.2.1 and degrades to the loopback + same-origin fence when absent).
 - The browser half needs `slots` and `locale`; if a platform seed (`react`, `react/jsx-runtime`) fails to resolve it degrades to "invisible but harmless" with a single console warning.
